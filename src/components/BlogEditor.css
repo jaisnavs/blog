@@ -1,0 +1,264 @@
+/* ==================== BLOG EDITOR STYLES ==================== */
+
+.editor-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeInOverlay 0.2s ease;
+  backdrop-filter: blur(3px);
+}
+
+.editor-container {
+  width: 90%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: slideInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 24px;
+  background: var(--bg-secondary);
+}
+
+.editor-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.editor-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.editor-container::-webkit-scrollbar-thumb {
+  background: var(--surface-color);
+  border-radius: 4px;
+}
+
+.editor-container::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
+
+/* ==================== EDITOR HEADER ==================== */
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid var(--surface-color);
+  background: var(--surface-color);
+}
+
+.editor-header h2 {
+  font-size: 1.8rem;
+  margin: 0;
+  color: var(--accent-color);
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: var(--accent-color);
+  font-size: 1.2rem;
+}
+
+.close-btn:hover {
+  transform: scale(1.1);
+}
+
+/* ==================== EDITOR FORM ==================== */
+
+.editor-form {
+  padding: var(--spacing-lg);
+}
+
+.form-group {
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+  font-size: 0.95rem;
+}
+
+.form-group label::after {
+  content: "";
+}
+
+.neumorphic-input,
+.neumorphic-textarea {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: none;
+  border-radius: var(--border-radius);
+  background: var(--bg-color);
+  color: var(--text-primary);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 1rem;
+  box-shadow: var(--shadow-inset);
+  transition: all 0.3s ease;
+}
+
+.neumorphic-input::placeholder,
+.neumorphic-textarea::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.neumorphic-input:focus,
+.neumorphic-textarea:focus {
+  outline: none;
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.1),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.5),
+    0 0 0 3px var(--accent-light);
+  background: var(--surface-color);
+}
+
+.neumorphic-textarea {
+  resize: vertical;
+  min-height: 200px;
+  font-family: "Courier New", Courier, monospace;
+  line-height: 1.6;
+}
+
+/* ==================== EDITOR ACTIONS ==================== */
+
+.editor-actions {
+  display: flex;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-lg);
+  border-top: 2px solid rgba(108, 92, 231, 0.1);
+}
+
+.editor-actions button {
+  flex: 1;
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+}
+
+.editor-actions .neumorphic-btn-primary {
+  background: var(--accent-color);
+  color: var(--bg-color);
+  color: white;
+  box-shadow: var(--shadow-md);
+  flex: 1.5;
+}
+
+.editor-actions .neumorphic-btn-primary:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px);
+}
+
+.editor-actions .neumorphic-btn-primary:active {
+  transform: translateY(-1px);
+}
+
+.editor-actions .neumorphic-btn-secondary {
+  background: var(--bg-color);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.editor-actions .neumorphic-btn-secondary:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* ==================== RESPONSIVE EDITOR ==================== */
+
+@media (max-width: 768px) {
+  .editor-overlay {
+    align-items: flex-start;
+    padding-top: 20px;
+  }
+
+  .editor-container {
+    width: 95%;
+    max-height: 95vh;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .editor-header {
+    padding: var(--spacing-md);
+  }
+
+  .editor-header h2 {
+    font-size: 1.4rem;
+  }
+
+  .editor-form {
+    padding: var(--spacing-md);
+  }
+
+  .form-group {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .editor-actions {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .editor-actions button {
+    width: 100%;
+  }
+
+  .editor-actions .neumorphic-btn-primary {
+    flex: 1;
+  }
+
+  .neumorphic-textarea {
+    min-height: 150px;
+  }
+}
+
+/* ==================== ANIMATIONS ==================== */
+
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(2px);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

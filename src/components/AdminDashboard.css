@@ -1,0 +1,413 @@
+/* ==================== ADMIN DASHBOARD STYLES ==================== */
+
+.dashboard-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2500;
+  padding: 20px;
+  backdrop-filter: blur(3px);
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.dashboard-container {
+  background: var(--bg-secondary);
+  border-radius: 28px;
+  width: 100%;
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 24px rgba(29, 209, 161, 0.15);
+  border: 2px solid var(--accent-color);
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dashboard-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dashboard-container::-webkit-scrollbar-track {
+  background: var(--surface-color);
+}
+
+.dashboard-container::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: 4px;
+}
+
+.dashboard-container::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-light);
+}
+
+/* ==================== DASHBOARD HEADER ==================== */
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  background: linear-gradient(
+    135deg,
+    rgba(29, 209, 161, 0.1),
+    rgba(29, 209, 161, 0.05)
+  );
+  border-bottom: 2px solid rgba(29, 209, 161, 0.2);
+  flex-shrink: 0;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-icon {
+  font-size: 2rem;
+  color: var(--accent-color);
+}
+
+.dashboard-header h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.close-btn {
+  background: rgba(29, 209, 161, 0.1);
+  border: 1.5px solid var(--accent-color);
+  color: var(--accent-color);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+  background: var(--accent-color);
+  color: var(--bg-color);
+  transform: rotate(90deg);
+}
+
+/* ==================== STATS GRID ==================== */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  padding: 24px 28px;
+  border-bottom: 2px solid rgba(29, 209, 161, 0.1);
+  flex-shrink: 0;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: var(--surface-color);
+  border-radius: 20px;
+  border: 2px solid;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  animation: slideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.stat-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.stat-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.stat-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.stat-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(29, 209, 161, 0.2);
+}
+
+.stat-card.likes {
+  border-color: #ff6b9d;
+}
+
+.stat-card.likes:hover {
+  background: rgba(255, 107, 157, 0.05);
+}
+
+.stat-card.shares {
+  border-color: #1dd1a1;
+}
+
+.stat-card.shares:hover {
+  background: rgba(29, 209, 161, 0.05);
+}
+
+.stat-card.views {
+  border-color: #1dd1a1;
+}
+
+.stat-card.views:hover {
+  background: rgba(0, 229, 255, 0.05);
+}
+
+.stat-card.blogs {
+  border-color: #ffa726;
+}
+
+.stat-card.blogs:hover {
+  background: rgba(255, 167, 38, 0.05);
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+  min-width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(29, 209, 161, 0.1);
+  border-radius: 10px;
+}
+
+.stat-card.likes .stat-icon {
+  background: rgba(255, 107, 157, 0.15);
+  color: #ff6b9d;
+}
+
+.stat-card.shares .stat-icon {
+  background: rgba(29, 209, 161, 0.15);
+  color: var(--accent-color);
+}
+
+.stat-card.views .stat-icon {
+  background: rgba(0, 229, 255, 0.15);
+  color: #1dd1a1;
+}
+
+.stat-card.blogs .stat-icon {
+  background: rgba(255, 167, 38, 0.15);
+  color: #ffa726;
+}
+
+.stat-content {
+  flex: 1;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 8px 0;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* ==================== DASHBOARD SECTIONS ==================== */
+
+.dashboard-section {
+  padding: 24px 28px;
+  border-bottom: 2px solid rgba(29, 209, 161, 0.1);
+  flex-shrink: 0;
+}
+
+.dashboard-section h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ==================== ENGAGEMENT BAR ==================== */
+
+.engagement-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--surface-color);
+  border-radius: 10px;
+  border: 1px solid rgba(29, 209, 161, 0.2);
+}
+
+.engagement-metric {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.engagement-metric span {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.engagement-metric strong {
+  font-size: 1.8rem;
+  color: var(--accent-color);
+}
+
+/* ==================== TOP BLOGS LIST ==================== */
+
+.top-blogs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.top-blog-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--surface-color);
+  border-radius: 10px;
+  border-left: 4px solid var(--accent-color);
+  transition: all 0.3s ease;
+}
+
+.top-blog-item:hover {
+  background: rgba(29, 209, 161, 0.05);
+  transform: translateX(5px);
+}
+
+.rank {
+  min-width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--accent-color), #1dd1a1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--bg-color);
+}
+
+.blog-info {
+  flex: 1;
+}
+
+.blog-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.engagement-stats {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.engagement-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding: 4px 8px;
+  background: rgba(29, 209, 161, 0.1);
+  border-radius: 6px;
+}
+
+.engagement-item svg {
+  font-size: 0.9rem;
+}
+
+.total-engagement {
+  font-weight: 700;
+  color: var(--accent-color);
+  font-size: 1.2rem;
+  min-width: 50px;
+  text-align: right;
+}
+
+.no-data {
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 20px;
+  font-style: italic;
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    max-height: 95vh;
+    max-width: 95vw;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .dashboard-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .engagement-item {
+    flex: 1;
+    min-width: 80px;
+  }
+}

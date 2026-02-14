@@ -1,0 +1,358 @@
+/* ==================== BLOG POST PAGE STYLES ==================== */
+
+.blog-post-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 15, 15, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+  overflow-y: auto;
+  animation: overlayFadeIn 0.2s ease;
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.blog-post-container {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  animation: slideInUp 0.5s ease-in-out;
+}
+
+.back-btn {
+  margin-bottom: var(--spacing-lg);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  animation: slideInLeft 0.3s ease;
+  background: rgba(29, 209, 161, 0.2);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(29, 209, 161, 0.4);
+  color: #1dd1a1;
+}
+
+/* ==================== POST ARTICLE ==================== */
+
+.post-article {
+  overflow: hidden;
+  animation: fadeIn 0.4s ease;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.post-image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.post-article:hover .post-image {
+  transform: scale(1.02);
+}
+
+.post-header {
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.post-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+  margin-bottom: var(--spacing-lg);
+}
+
+.post-meta {
+  display: flex;
+  gap: var(--spacing-lg);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.post-date,
+.post-author {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.post-date {
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+.post-views {
+  font-size: 0.95rem;
+  color: #1dd1a1;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+  padding: 4px 12px;
+  background: rgba(29, 209, 161, 0.12);
+  border-radius: 20px;
+  border: 1px solid rgba(29, 209, 161, 0.4);
+}
+
+/* ==================== POST CONTENT ==================== */
+
+.post-content {
+  padding: var(--spacing-lg);
+  color: var(--text-secondary);
+}
+
+.post-content p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: var(--spacing-lg);
+  color: var(--text-secondary);
+}
+
+.post-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==================== POST ACTIONS ==================== */
+
+.post-actions {
+  padding: var(--spacing-lg);
+  border-top: 2px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  gap: var(--spacing-lg);
+  flex-wrap: wrap;
+}
+
+.action-btn.large {
+  flex: 1;
+  min-width: 200px;
+  flex-direction: column;
+  padding: var(--spacing-md);
+  font-size: 1rem;
+  height: auto;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.action-btn.large.like-btn {
+  color: #e74c3c;
+}
+
+.action-btn.large.like-btn:hover {
+  background: rgba(231, 76, 60, 0.08);
+  border-color: rgba(231, 76, 60, 0.3);
+}
+
+.action-btn.large.like-btn.liked {
+  background: rgba(231, 76, 60, 0.15);
+  border-color: rgba(231, 76, 60, 0.5);
+  color: #c0392b;
+  font-weight: 700;
+}
+
+.action-btn.large.share-btn {
+  color: #3498db;
+  background: var(--bg-color);
+}
+
+/* ==================== POST ADMIN ACTIONS ==================== */
+
+.post-admin-actions {
+  padding: var(--spacing-lg);
+  border-top: 2px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+}
+
+.post-admin-actions .admin-btn {
+  background: rgba(29, 209, 161, 0.25);
+  backdrop-filter: blur(10px);
+  color: #1dd1a1;
+  border: 1px solid rgba(29, 209, 161, 0.5);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  gap: var(--spacing-sm);
+  box-shadow: 0 4px 15px rgba(29, 209, 161, 0.2);
+  transition: all 0.3s ease;
+}
+
+.post-admin-actions .admin-btn:hover {
+  background: rgba(29, 209, 161, 0.35);
+  border-color: rgba(29, 209, 161, 0.7);
+  box-shadow: 0 6px 20px rgba(29, 209, 161, 0.3);
+  transform: translateY(-3px);
+}
+
+.post-admin-actions .admin-btn.delete-btn {
+  background: rgba(255, 82, 82, 0.25);
+  border-color: rgba(255, 82, 82, 0.5);
+  color: #ff5252;
+}
+
+.post-admin-actions .admin-btn.delete-btn:hover {
+  background: rgba(255, 82, 82, 0.35);
+  border-color: rgba(255, 82, 82, 0.7);
+  box-shadow: 0 6px 20px rgba(255, 82, 82, 0.3);
+}
+
+/* ==================== RESPONSIVE POST ==================== */
+
+@media (max-width: 768px) {
+  .blog-post-container {
+    margin: 0;
+  }
+
+  .post-image {
+    height: 250px;
+  }
+
+  .post-header {
+    padding: var(--spacing-md);
+  }
+
+  .post-title {
+    font-size: 1.6rem;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .post-meta {
+    gap: var(--spacing-md);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .post-content {
+    padding: var(--spacing-md);
+  }
+
+  .post-content p {
+    font-size: 1rem;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .post-actions {
+    padding: var(--spacing-md);
+    gap: var(--spacing-md);
+    flex-direction: column;
+  }
+
+  .action-btn.large {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .post-admin-actions {
+    padding: var(--spacing-md);
+    flex-direction: column;
+  }
+
+  .post-admin-actions .admin-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ==================== ANIMATIONS ==================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ==================== LOGIN PROMPT ==================== */
+
+.login-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+  text-align: center;
+  gap: 20px;
+}
+
+.login-prompt h2 {
+  font-size: 28px;
+  color: #1dd1a1;
+  margin: 0;
+}
+
+.login-prompt p {
+  font-size: 16px;
+  color: #a0a0a0;
+  margin: 0;
+}
+
+.login-prompt-btn {
+  padding: 12px 32px;
+  background: linear-gradient(135deg, #1dd1a1, #2ee7b6);
+  border: none;
+  color: #0f0f0f;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(29, 209, 161, 0.3);
+}
+
+.login-prompt-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(29, 209, 161, 0.4);
+}
+
+.login-prompt-btn:active {
+  transform: translateY(0);
+}

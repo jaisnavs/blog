@@ -1,0 +1,324 @@
+/* ==================== DARK THEME DESIGN SYSTEM ==================== */
+
+:root {
+  --bg-color: #0f0f0f;
+  --bg-secondary: #1a1a1a;
+  --surface-color: #2a2a2a;
+  --text-primary: #e0e0e0;
+  --text-secondary: #a0a0a0;
+  --accent-color: #1dd1a1;
+  --accent-light: #2ee7b6;
+  --link-color: #15a67f;
+  --success: #00b894;
+  --danger: #ff5252;
+  --warning: #ffa726;
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  --border-radius: 8px;
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.6);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==================== APP CONTAINER ==================== */
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  background: var(--bg-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.app-container::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(29, 209, 161, 0.08) 0%,
+      transparent 15%
+    ),
+    radial-gradient(
+      circle at 85% 40%,
+      rgba(29, 209, 161, 0.06) 0%,
+      transparent 20%
+    ),
+    radial-gradient(
+      circle at 25% 75%,
+      rgba(29, 209, 161, 0.07) 0%,
+      transparent 18%
+    ),
+    radial-gradient(
+      circle at 70% 85%,
+      rgba(29, 209, 161, 0.08) 0%,
+      transparent 16%
+    ),
+    radial-gradient(
+      circle at 40% 45%,
+      rgba(29, 209, 161, 0.05) 0%,
+      transparent 22%
+    ),
+    radial-gradient(
+      circle at 92% 15%,
+      rgba(29, 209, 161, 0.07) 0%,
+      transparent 17%
+    ),
+    radial-gradient(
+      circle at 10% 60%,
+      rgba(29, 209, 161, 0.06) 0%,
+      transparent 19%
+    ),
+    radial-gradient(
+      circle at 50% 10%,
+      rgba(29, 209, 161, 0.08) 0%,
+      transparent 14%
+    );
+  background-size: 100% 100%;
+  background-position: center;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(60px);
+}
+
+.app-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-lg);
+  background: var(--bg-color);
+}
+
+.main-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.main-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.main-content::-webkit-scrollbar-thumb {
+  background: var(--surface-color);
+  border-radius: 4px;
+}
+
+.main-content::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
+
+/* ==================== NEUMORPHIC COMPONENTS ==================== */
+
+.neumorphic-btn,
+.neumorphic-btn-primary,
+.neumorphic-btn-secondary {
+  border: none;
+  border-radius: var(--border-radius);
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-weight: 600;
+}
+
+.neumorphic-btn {
+  background: var(--surface-color);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.neumorphic-btn:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.neumorphic-btn:active {
+  box-shadow: var(--shadow-inset);
+  transform: translateY(0);
+}
+
+.neumorphic-btn-primary {
+  background: var(--accent-color);
+  color: var(--bg-color);
+  box-shadow: var(--shadow-md);
+  font-weight: 600;
+}
+
+.neumorphic-btn-primary:hover {
+  background: var(--accent-light);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px);
+}
+
+.neumorphic-btn-primary:active {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.neumorphic-btn-secondary {
+  background: var(--surface-color);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.neumorphic-btn-secondary:hover {
+  background: transparent;
+  color: var(--accent-color);
+  box-shadow: var(--shadow-md);
+}
+
+.neumorphic-card {
+  background: var(--surface-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-md);
+}
+
+.neumorphic-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+  transition: all 0.3s ease;
+}
+
+.neumorphic-input,
+.neumorphic-textarea {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--surface-color);
+  border-radius: var(--border-radius);
+  background: var(--surface-color);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.neumorphic-input:focus,
+.neumorphic-textarea:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(0, 217, 255, 0.2);
+}
+
+.neumorphic-textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+/* ==================== TEXT UTILITIES ==================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--spacing-md);
+}
+
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--accent-light);
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+
+@media (max-width: 1024px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  .main-content {
+    padding: var(--spacing-md);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --spacing-sm: 0.75rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+  }
+
+  .main-content {
+    padding: var(--spacing-sm);
+  }
+}
+
+/* ==================== ANIMATIONS ==================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
