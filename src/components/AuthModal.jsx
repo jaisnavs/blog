@@ -158,7 +158,7 @@ const AuthModal = ({ onClose, onLoginSuccess }) => {
 
     setLoading(true);
     try {
-      const result = await resendOTP(otpData.email);
+      await resendOTP(otpData.email);
       setSuccess("New OTP sent to your email!");
       setOtpResent(true);
       // Reset resent flag after 3 seconds
