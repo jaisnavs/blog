@@ -19,7 +19,7 @@ export const registerUser = async (email, username, password) => {
       throw new Error("Password must be at least 6 characters");
     }
 
-    // Check if user already exists
+    // Check if user already exists (in verified users)
     const { data: existingUser } = await supabase
       .from("users")
       .select("id")
@@ -38,41 +38,36 @@ export const registerUser = async (email, username, password) => {
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
     const otpExpires = new Date(Date.now() + 15 * 60000); // 15 minutes
 
-    // Create user in database (not verified yet)
-    const { data, error } = await supabase
-      .from("users")
-      .insert([
-        {
-          email,
-          username,
-          password_hash: passwordHash,
-          is_verified: false,
-          otp_code: otp,
-          otp_expires_at: otpExpires,
-        },
-      ])
-      .select();
+    // Store temporary registration data in sessionStorage (will create user after OTP verification)
+    const tempRegistrationData = {
+      email,
+      username,
+      passwordHash,
+      otp,
+      otpExpires: otpExpires.toISOString(),
+      createdAt: new Date().toISOString(),
+    };
+    sessionStorage.setItem(
+      `temp_reg_${email}`,
+      JSON.stringify(tempRegistrationData),
+    );
 
-    if (error) {
-      console.error("Registration error:", error);
-      throw error;
-    }
-
-    console.log("✅ User registered successfully. Sending OTP email...");
+    console.log(
+      "✅ OTP generated. Account will be created after verification.",
+    );
 
     // Send OTP email
     try {
       await sendOTPEmail(email, otp, username);
     } catch (emailError) {
       console.warn("⚠️ OTP email send warning:", emailError.message);
-      // Don't throw - user is registered even if email fails
+      // Don't throw - user needs to at least have the OTP
     }
 
     // Return success with optional OTP for development
     return {
       success: true,
-      userId: data?.[0]?.id,
-      message: "Registration successful. Check email for OTP.",
+      message: "OTP sent to your email. Verify to create your account.",
       // REMOVE IN PRODUCTION: otp only for development
       otp: process.env.NODE_ENV === "development" ? otp : undefined,
     };
@@ -87,44 +82,55 @@ export const verifyOTP = async (email, otpCode) => {
   try {
     console.log("🔐 Verifying OTP for:", email);
 
-    // Get user
-    const { data: user, error: fetchError } = await supabase
-      .from("users")
-      .select("*")
-      .eq("email", email)
-      .single();
+    // Get temporary registration data from sessionStorage
+    const tempRegKey = `temp_reg_${email}`;
+    const tempRegData = sessionStorage.getItem(tempRegKey);
 
-    if (fetchError || !user) {
-      throw new Error("User not found");
+    if (!tempRegData) {
+      throw new Error("Registration not found. Please register again.");
     }
 
+    const { username, passwordHash, otp, otpExpires } = JSON.parse(tempRegData);
+
     // Check if OTP is expired
-    if (new Date(user.otp_expires_at) < new Date()) {
+    if (new Date(otpExpires) < new Date()) {
+      sessionStorage.removeItem(tempRegKey);
       throw new Error("OTP has expired. Please register again.");
     }
 
     // Check if OTP matches
-    if (user.otp_code !== otpCode) {
+    if (otp !== otpCode) {
       throw new Error("Invalid OTP code");
     }
 
-    // Mark user as verified
-    const { error: updateError } = await supabase
+    // NOW CREATE USER IN DATABASE after OTP verification
+    const { data, error: insertError } = await supabase
       .from("users")
-      .update({
-        is_verified: true,
-        otp_code: null,
-        otp_expires_at: null,
-      })
-      .eq("id", user.id);
+      .insert([
+        {
+          email,
+          username,
+          password_hash: passwordHash,
+          is_verified: true, // Set as verified since OTP was confirmed
+          otp_code: null,
+          otp_expires_at: null,
+        },
+      ])
+      .select();
 
-    if (updateError) throw updateError;
+    if (insertError) {
+      console.error("❌ Error creating user account:", insertError);
+      throw new Error(insertError.message || "Failed to create account");
+    }
 
-    console.log("✅ Email verified successfully");
+    // Clear temporary registration data
+    sessionStorage.removeItem(tempRegKey);
+
+    console.log("✅ Email verified successfully and account created");
 
     // Send welcome email
     try {
-      await sendWelcomeEmail(user.email, user.username);
+      await sendWelcomeEmail(email, username);
     } catch (emailError) {
       console.warn("⚠️ Welcome email send warning:", emailError.message);
       // Don't throw - email delivery is not critical
@@ -132,8 +138,9 @@ export const verifyOTP = async (email, otpCode) => {
 
     return {
       success: true,
-      userId: user.id,
-      message: "Email verified successfully. You can now login.",
+      userId: data?.[0]?.id,
+      message:
+        "Email verified successfully. Account created! You can now login.",
     };
   } catch (error) {
     console.error("❌ OTP verification failed:", error.message);
@@ -238,43 +245,37 @@ export const resendOTP = async (email) => {
   try {
     console.log("🔄 Resending OTP for:", email);
 
-    // Get user
-    const { data: user, error: fetchError } = await supabase
-      .from("users")
-      .select("*")
-      .eq("email", email)
-      .single();
+    // Get temporary registration data from sessionStorage
+    const tempRegKey = `temp_reg_${email}`;
+    const tempRegData = sessionStorage.getItem(tempRegKey);
 
-    if (fetchError || !user) {
-      throw new Error("User not found");
+    if (!tempRegData) {
+      throw new Error("Registration not found. Please register again.");
     }
 
-    // Check if user is already verified
-    if (user.is_verified) {
-      throw new Error("This email is already verified. Please login.");
-    }
+    const { username, passwordHash } = JSON.parse(tempRegData);
 
     // Generate new OTP
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
     const otpExpires = new Date(Date.now() + 15 * 60000); // 15 minutes
 
-    // Update OTP in database
-    const { error: updateError } = await supabase
-      .from("users")
-      .update({
-        otp_code: otp,
-        otp_expires_at: otpExpires,
-      })
-      .eq("id", user.id);
-
-    if (updateError) throw updateError;
+    // Update temporary registration data with new OTP
+    const updatedTempData = {
+      email,
+      username,
+      passwordHash,
+      otp,
+      otpExpires: otpExpires.toISOString(),
+      createdAt: new Date().toISOString(),
+    };
+    sessionStorage.setItem(tempRegKey, JSON.stringify(updatedTempData));
 
     // Send OTP email
     try {
-      await sendOTPEmail(email, otp, user.username);
+      await sendOTPEmail(email, otp, username);
     } catch (emailError) {
       console.warn("⚠️ Email send warning:", emailError.message);
-      // Don't throw - user still has valid OTP in database
+      // Don't throw - user still has valid OTP in sessionStorage
     }
 
     console.log("✅ OTP resent successfully");
